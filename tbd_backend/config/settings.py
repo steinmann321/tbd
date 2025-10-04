@@ -145,3 +145,6 @@ CORS_ALLOWED_ORIGINS = [
 
 # Serve frontend from Django in production
 SERVE_FRONTEND = not DEBUG or BASE_DIR.joinpath('.serve_frontend').exists()
+
+# Custom User Model
+AUTH_USER_MODEL = 'core.User'

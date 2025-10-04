@@ -7,7 +7,19 @@ in production mode and handles SPA routing appropriately.
 import pytest
 from django.test import Client, override_settings
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from pathlib import Path
+
+User = get_user_model()
+
+
+@pytest.fixture
+def authenticated_user(db):
+    """Create an authenticated test user."""
+    return User.objects.create_user(
+        email='testuser@example.com',
+        password='testpass123'
+    )
 
 
 @pytest.mark.integration
@@ -15,8 +27,11 @@ class TestFrontendServing:
     """Test that Django correctly serves the Vue frontend in production mode"""
 
     @override_settings(SERVE_FRONTEND=True)
-    def test_index_html_is_served_at_root(self, client):
+    def test_index_html_is_served_at_root(self, client, authenticated_user):
         """Verify that the root URL serves Vue's index.html"""
+        # Login user first
+        client.login(username='testuser@example.com', password='testpass123')
+
         response = client.get('/')
 
         assert response.status_code == 200
@@ -28,8 +43,11 @@ class TestFrontendServing:
         assert '<script' in content  # Should have script tags
 
     @override_settings(SERVE_FRONTEND=True)
-    def test_spa_routing_fallback_serves_index(self, client):
+    def test_spa_routing_fallback_serves_index(self, client, authenticated_user):
         """Verify that unknown routes fall back to index.html for Vue Router"""
+        # Login user first
+        client.login(username='testuser@example.com', password='testpass123')
+
         test_routes = [
             '/about',
             '/some/nested/route',
@@ -65,8 +83,11 @@ class TestFrontendServing:
         assert b'id="app"' not in response.content
 
     @override_settings(SERVE_FRONTEND=True)
-    def test_static_assets_accessible(self, client):
+    def test_static_assets_accessible(self, client, authenticated_user):
         """Verify that Vue's built static assets are accessible"""
+        # Login user first
+        client.login(username='testuser@example.com', password='testpass123')
+
         # Get index.html to find asset paths
         response = client.get('/')
         content = response.content.decode('utf-8')
@@ -87,11 +108,15 @@ class TestFrontendServing:
 class TestDevelopmentMode:
     """Test behavior when Vue dev server is being used"""
 
-    def test_frontend_not_served_in_dev_mode(self, client):
+    @override_settings(SERVE_FRONTEND=False)
+    def test_frontend_not_served_in_dev_mode(self, client, authenticated_user):
         """In development mode, should show message about dev server"""
-        # Default client is in development mode (DEBUG=True)
+        # Login user first
+        client.login(username='testuser@example.com', password='testpass123')
+
+        # In development mode with SERVE_FRONTEND=False
         response = client.get('/')
-        
+
         # Should show development message
         assert response.status_code == 200
         content = response.content.decode('utf-8')
