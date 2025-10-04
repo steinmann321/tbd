@@ -1,7 +1,7 @@
 # Python / Django
 tbd_backend/venv/
-tbd_backend/__pycache__/
-tbd_backend/*.pyc
+tbd_backend/**/__pycache__/
+tbd_backend/**/*.pyc
 tbd_backend/*.pyo
 tbd_backend/*.pyd
 tbd_backend/.Python
