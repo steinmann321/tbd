@@ -14,6 +14,27 @@
 
 **Important:** Use `nvm use 22` before frontend work
 
+## Development Test Users
+
+Load test users into your development database:
+```bash
+cd tbd_backend
+source venv/bin/activate
+python manage.py load_dev_users
+```
+
+**Credentials:**
+| Email | Password | Role |
+|-------|----------|------|
+| `test@example.com` | `testpass123` | Regular user |
+| `admin@example.com` | `adminpass123` | Superuser (admin access) |
+| `demo@example.com` | `demopass123` | Regular user |
+
+**Notes:**
+- Command is idempotent (safe to run multiple times)
+- Users only exist in development database
+- Test fixtures use `testuser@example.com` / `testpass123`
+
 ## Testing Workflow
 
 **During Development:**
