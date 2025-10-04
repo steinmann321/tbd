@@ -32,6 +32,20 @@ import { RouterLink, RouterView } from 'vue-router'
           >
             About
           </RouterLink>
+          <RouterLink
+            to="/login"
+            class="px-6 py-2 rounded-lg font-semibold text-gray-700 hover:bg-emerald-500 hover:text-white transition-colors duration-200"
+            active-class="bg-gray-900 text-white hover:bg-gray-800"
+          >
+            Login
+          </RouterLink>
+          <RouterLink
+            to="/register"
+            class="px-6 py-2 rounded-lg font-semibold text-gray-700 hover:bg-emerald-500 hover:text-white transition-colors duration-200"
+            active-class="bg-gray-900 text-white hover:bg-gray-800"
+          >
+            Register
+          </RouterLink>
         </div>
       </div>
     </nav>
