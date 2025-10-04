@@ -118,7 +118,19 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Vue frontend build directory
+VUE_DIST_DIR = BASE_DIR.parent / 'tbd_frontend' / 'dist'
+
+# Additional locations of static files
+STATICFILES_DIRS = [
+    VUE_DIST_DIR / 'assets',
+] if (VUE_DIST_DIR / 'assets').exists() else []
+
+# Template directories for serving Vue index.html
+TEMPLATES[0]['DIRS'] = [VUE_DIST_DIR]
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -130,3 +142,6 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+
+# Serve frontend from Django in production
+SERVE_FRONTEND = not DEBUG or BASE_DIR.joinpath('.serve_frontend').exists()

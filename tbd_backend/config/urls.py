@@ -15,10 +15,31 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from core.views import index
+from django.urls import path, re_path
+from django.conf import settings
+from django.conf.urls.static import static
+from django.views.static import serve
+from core.views import health_check, VueFrontendView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', index, name='index'),
+    path('api/health/', health_check, name='health_check'),
+
+    # API routes should be added here with 'api/' prefix
+    # Example: path('api/todos/', include('todos.urls')),
+
+    # Serve Vue static assets (JS, CSS, etc.) from dist/assets
+    re_path(r'^assets/(?P<path>.*)$', serve, {
+        'document_root': settings.VUE_DIST_DIR / 'assets',
+    }),
+
+    # Serve favicon
+    re_path(r'^favicon\.ico$', serve, {
+        'document_root': settings.VUE_DIST_DIR,
+        'path': 'favicon.ico',
+    }),
+
+    # Catch-all route: serves Vue SPA for all non-API routes
+    # This must be last to allow Vue Router to handle client-side routing
+    re_path(r'^.*$', VueFrontendView.as_view(), name='frontend'),
 ]
