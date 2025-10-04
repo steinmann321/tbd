@@ -1,0 +1,28 @@
+[tool.coverage.run]
+source = ['.']
+omit = [
+    '*/migrations/*',
+    '*/tests/*',
+    '*/test_*.py',
+    'manage.py',
+    'venv/*',
+    '*/venv/*',
+    '*/__pycache__/*',
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    'pragma: no cover',
+    'def __repr__',
+    'def __str__',
+    'raise AssertionError',
+    'raise NotImplementedError',
+    'if __name__ == .__main__.:',
+    'if TYPE_CHECKING:',
+    '@abstractmethod',
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+testpaths = ["."]

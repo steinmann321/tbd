@@ -1,0 +1,1 @@
+ implement $ARGUMENT using mode tdd-orchestrator with subtask mode django-pro for coding related subtasks and subtask mode test-automator for test related subtask

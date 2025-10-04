@@ -1,0 +1,1 @@
+The tasks described in `_task/` have been implemented using a TDD approach. Do a gap analysis using the proper agent. It is highly important to know what exactly have NOT been implemented. Focus on the missing pats of the implementation.

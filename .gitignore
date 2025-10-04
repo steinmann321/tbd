@@ -1,0 +1,74 @@
+# Python / Django
+tbd_backend/venv/
+tbd_backend/__pycache__/
+tbd_backend/*.pyc
+tbd_backend/*.pyo
+tbd_backend/*.pyd
+tbd_backend/.Python
+tbd_backend/db.sqlite3
+tbd_backend/db.sqlite3-journal
+tbd_backend/*.log
+tbd_backend/local_settings.py
+tbd_backend/.env
+tbd_backend/.venv
+tbd_backend/env/
+tbd_backend/ENV/
+
+# Django migrations (optional - uncomment if you want to ignore)
+# tbd_backend/*/migrations/*.py
+# !tbd_backend/*/migrations/__init__.py
+
+# Coverage
+tbd_backend/.coverage
+tbd_backend/htmlcov/
+tbd_backend/.pytest_cache/
+tbd_backend/coverage.xml
+tbd_backend/.coverage.*
+
+# Node / Vue / Vite
+tbd_frontend/node_modules/
+tbd_frontend/dist/
+tbd_frontend/dist-ssr/
+tbd_frontend/*.local
+tbd_frontend/.npm
+tbd_frontend/.eslintcache
+tbd_frontend/.vite/
+
+# Coverage
+tbd_frontend/coverage/
+tbd_frontend/.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Git
+.git/
