@@ -8,7 +8,7 @@ import type { Component } from 'vue'
  */
 export function renderWithProviders(
   component: Component,
-  options: RenderOptions = {}
+  options: RenderOptions<Component> = {}
 ) {
   const pinia = createPinia()
 
