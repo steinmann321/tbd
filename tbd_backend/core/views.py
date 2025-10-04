@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.shortcuts import render
 from django.views.generic import TemplateView
 from rest_framework import status
@@ -7,7 +7,9 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .serializers import LoginSerializer, UserSerializer
+from .serializers import LoginSerializer, RegistrationSerializer, UserSerializer
+
+User = get_user_model()
 
 
 @api_view(['GET'])
@@ -63,6 +65,32 @@ class LogoutView(APIView):
             {'message': 'Logout successful'},
             status=status.HTTP_200_OK
         )
+
+
+class RegistrationView(APIView):
+    """API view for user registration with email and password."""
+
+    def post(self, request):
+        """Handle registration POST request."""
+        serializer = RegistrationSerializer(data=request.data)
+
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        # Create user with validated data
+        user = User.objects.create_user(
+            email=serializer.validated_data['email'],
+            password=serializer.validated_data['password'],
+            first_name=serializer.validated_data.get('first_name', ''),
+            last_name=serializer.validated_data.get('last_name', '')
+        )
+
+        # Return success response with user data
+        user_serializer = UserSerializer(user)
+        return Response({
+            'message': 'Registration successful',
+            'user': user_serializer.data
+        }, status=status.HTTP_201_CREATED)
 
 
 class VueFrontendView(TemplateView):

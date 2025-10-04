@@ -19,7 +19,7 @@ from django.urls import path, re_path
 from django.conf import settings
 from django.conf.urls.static import static
 from django.views.static import serve
-from core.views import health_check, VueFrontendView, LoginView, LogoutView
+from core.views import health_check, VueFrontendView, LoginView, LogoutView, RegistrationView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -28,6 +28,7 @@ urlpatterns = [
     # Authentication endpoints
     path('api/auth/login/', LoginView.as_view(), name='login'),
     path('api/auth/logout/', LogoutView.as_view(), name='logout'),
+    path('api/auth/register/', RegistrationView.as_view(), name='register'),
 
     # API routes should be added here with 'api/' prefix
     # Example: path('api/todos/', include('todos.urls')),
