@@ -1,122 +1,73 @@
-# TBD Project - Quick Start Guide
+# TBD Project - Quick Reference
 
-## Project Structure
+## Stack
+- **Backend:** Django 5.1 + DRF (Python 3.13+)
+- **Frontend:** Vue 3 + TypeScript + Vite (Node 22+)
+- **Testing:** pytest, Vitest, Playwright
 
-### tbd_backend (Django)
-Django REST API backend with TDD setup. Serves the Vue frontend in production mode.
+## Quick Start
 
-### tbd_frontend (Vue 3)
-Vue 3 + TypeScript frontend with Vite and TDD setup.
-
-## Starting the Project
-
-### Prerequisites
-- **Node.js 22+** (use nvm: `nvm use 22`)
-- **Python 3.13+**
-
-### Quick Start
-
-**Development Mode (Separate Servers):**
 ```bash
-./run.sh              # or ./run.sh dev
-```
-- Backend API: http://localhost:8000
-- Frontend: http://localhost:5173 (hot reload enabled)
-
-**Production Mode (Django serves Vue):**
-```bash
-./run.sh build        # Build Vue and start production server
-# or
-./run.sh prod         # Use existing build
-```
-- Full app: http://localhost:8000 (Django serves built Vue)
-
-### Manual Start
-
-**Development (Backend only):**
-```bash
-cd tbd_backend
-source venv/bin/activate
-python manage.py runserver
-# API: http://localhost:8000/api/health/
+./run.sh              # Dev mode: Backend :8000, Frontend :5173
+./run.sh build        # Prod mode: Django serves Vue at :8000
 ```
 
-**Development (Frontend only):**
+**Important:** Use `nvm use 22` before frontend work
+
+## Testing Workflow
+
+**During Development:**
 ```bash
-cd tbd_frontend
-nvm use 22
-npm run dev
-# Frontend: http://localhost:5173
+cd tbd_frontend && npm test -- --watch
 ```
 
-## Running Tests
-
-### Backend Tests
+**Complete Validation:**
 ```bash
-cd tbd_backend
-source venv/bin/activate
-
-# Run all tests
-pytest
-
-# Run with coverage
-pytest --cov
-
-# Run specific test types
-pytest -m unit          # Unit tests only
-pytest -m integration   # Integration tests only
-
-# Test frontend integration
-pytest core/tests/test_frontend_serving.py -v
-pytest core/tests/test_static_config.py -v
+/test-all  # Runs backend + frontend + E2E
 ```
 
-### Frontend Tests
+See `TESTING.md` for details.
+
+## Architecture Notes
+
+### Non-Obvious Behaviors
+
+1. **Two Server Modes:**
+   - Dev: Separate servers (CORS enabled, hot reload)
+   - Prod: Django serves built Vue (single port, SPA routing)
+
+2. **Route Handling:**
+   - Django catch-all serves Vue's index.html for SPA routes
+   - API routes (`/api/*`) bypass the catch-all
+   - Admin routes (`/admin/*`) are preserved
+
+3. **Test Organization:**
+   - Backend uses pytest markers: `-m unit` or `-m integration`
+   - Frontend E2E tests expect Django serving built Vue at :8000
+   - E2E tests generate unique users to avoid conflicts
+
+4. **Static Files:**
+   - Vue builds to `tbd_frontend/dist`
+   - Django serves from `STATIC_ROOT` in production
+   - Configuration tested in `test_static_config.py`
+
+## Common Tasks
+
 ```bash
-cd tbd_frontend
-npm test                 # Run tests
-npm run test:ui         # Open test UI
-npm run test:coverage   # Generate coverage
+# Manual server start
+cd tbd_backend && source venv/bin/activate && python manage.py runserver
+cd tbd_frontend && npm run dev
+
+# Run specific tests
+pytest -k "login"
+npm test -- LoginView.spec.ts
+
+# E2E testing (requires prod server)
+npm run test:e2e:ui
 ```
 
-## Architecture
-
-### Development vs Production
-
-**Development Mode:**
-- Vue dev server on :5173 (hot reload)
-- Django API on :8000
-- CORS enabled for cross-origin requests
-
-**Production Mode:**
-- Django serves Vue's built static files
-- Single server on :8000
-- SPA routing handled by Django catch-all
-
-### URL Structure
-
-**Development:**
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:8000/api/
-- Admin: http://localhost:8000/admin/
-
-**Production:**
-- Everything: http://localhost:8000
-- API: http://localhost:8000/api/
-- Admin: http://localhost:8000/admin/
-- Vue routes: All other paths (/, /about, etc.)
-
-## Testing Integration
-
-The project includes comprehensive tests to verify Django correctly serves the Vue frontend:
-
-**Configuration Tests** (`test_static_config.py`):
-- Verify static file paths are correctly configured
-- Check Vue build artifacts exist
-- Validate CORS and template settings
-
-**Integration Tests** (`test_frontend_serving.py`):
-- Verify Django serves Vue's index.html
-- Test SPA routing (all routes serve index.html)
-- Ensure API routes are not caught by SPA fallback
-- Confirm admin routes are preserved
+# important-instruction-reminders
+Do what has been asked; nothing more, nothing less.
+NEVER create files unless they're absolutely necessary for achieving your goal.
+ALWAYS prefer editing an existing file to creating a new one.
+NEVER proactively create documentation files (*.md) or README files. Only create documentation files if explicitly requested by the User.
